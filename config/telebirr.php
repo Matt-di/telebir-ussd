@@ -32,7 +32,7 @@ return [
         'private_key_type' => env('TELEBIRR_PRIVATE_KEY_TYPE', 'PEM'),
         'private_key_passphrase' => env('TELEBIRR_PRIVATE_KEY_PASSPHRASE'),
         'ca' => env('TELEBIRR_CA'),
-        'user_agent' => env('TELEBIRR_USER_AGENT', 'telebirr-ussd/0.2.1'),
+        'user_agent' => env('TELEBIRR_USER_AGENT', 'telebirr-ussd/0.3.0'),
     ],
 
     'webhook' => [

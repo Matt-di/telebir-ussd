@@ -2,18 +2,18 @@
 
 namespace Mattdi\Telebirr\DTOs;
 
-final readonly class BuyGoodsPayment
+final class BuyGoodsPayment
 {
     public function __construct(
-        public string $customerMsisdn,
-        public string $merchantShortCode,
-        public string $amount,
-        public string $currency = 'ETB',
-        public ?string $originatorConversationId = null,
-        public ?string $initiatorIdentifier = null,
-        public ?string $initiatorIdentifierType = null,
-        public ?string $initiatorSecurityCredential = null,
-        public ?string $initiatorShortCode = null,
+        public readonly string $customerMsisdn,
+        public readonly string $merchantShortCode,
+        public readonly string $amount,
+        public readonly string $currency = 'ETB',
+        public readonly ?string $originatorConversationId = null,
+        public readonly ?string $initiatorIdentifier = null,
+        public readonly ?string $initiatorIdentifierType = null,
+        public readonly ?string $initiatorSecurityCredential = null,
+        public readonly ?string $initiatorShortCode = null,
     ) {
         if ($amount === '' || !preg_match('/^\d+(?:\.\d{1,2})?$/', $amount)) {
             throw new \InvalidArgumentException('Amount must be a positive decimal string, e.g. 10 or 10.00.');

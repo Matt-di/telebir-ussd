@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 - 2026-08-29
+
+- Added support for Laravel 10 (PHP ^8.1), alongside Laravel 11/12/13.
+- Lowered the minimum PHP requirement to 8.1.
+
 ## 0.2.1 - 2026-08-29
 
 - Added injectable `SecurityCredentialProvider`.

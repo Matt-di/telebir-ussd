@@ -1,6 +1,6 @@
 # Telebirr USSD
 
-**v0.2.1** · A Laravel package for the asynchronous **USSD Push / Buy Goods for Customer** operation of the Telebirr SOAP payment API.
+**v0.3.0** (Laravel 10/11/12/13 · PHP ^8.1) · A Laravel package for the asynchronous **USSD Push / Buy Goods for Customer** operation of the Telebirr SOAP payment API.
 
 > ⚠️ **Important:** The Telebirr USSD Push flow is **asynchronous**. The immediate response only confirms that Telebirr *accepted* your request — it is **not** a payment confirmation. Only the `api:Result` callback with `ResultCode = 0` confirms a successful payment. Treat callback data as the source of truth.
 
