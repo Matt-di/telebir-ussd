@@ -21,7 +21,7 @@ class BuyGoodsRequestBuilder
 
     public function build(BuyGoodsPayment $payment): string
     {
-        $config = config('telebirr');
+        $config = config('telebirr_ussd');
         $provider = $this->credentialProvider ?? app(SecurityCredentialProvider::class);
 
         $doc = new DOMDocument('1.0', 'UTF-8');

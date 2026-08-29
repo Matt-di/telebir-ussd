@@ -6,6 +6,6 @@ final class ConfigSecurityCredentialProvider implements SecurityCredentialProvid
 {
     public function get(string $initiatorIdentifier): ?string
     {
-        return config('telebirr.initiator.security_credential');
+        return config('telebirr_ussd.initiator.security_credential');
     }
 }

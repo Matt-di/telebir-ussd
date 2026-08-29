@@ -20,7 +20,7 @@ class TelebirrClient
 
     public function buyGoods(BuyGoodsPayment $payment): InitTransactionResponse
     {
-        $endpoint = config('telebirr.endpoint');
+        $endpoint = config('telebirr_ussd.endpoint');
 
         if (!$endpoint) {
             throw new TelebirrTransportException('TELEBIRR_ENDPOINT is not configured.');
@@ -57,14 +57,14 @@ class TelebirrClient
 
     protected function sendSoap(string $endpoint, string $xml): string
     {
-        $config = config('telebirr.soap');
+        $config = config('telebirr_ussd.soap');
 
         $ch = curl_init($endpoint);
         if ($ch === false) {
             throw new TelebirrTransportException('Unable to initialize cURL.');
         }
 
-        $action = (string) config('telebirr.soap_action', config('telebirr.command_id'));
+        $action = (string) config('telebirr_ussd.soap_action', config('telebirr_ussd.command_id'));
 
         $headers = [
             'Content-Type: text/xml; charset=utf-8',

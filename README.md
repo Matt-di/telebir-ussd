@@ -33,7 +33,7 @@ composer require mattdi/telebirr-ussd
 Publish the config file:
 
 ```bash
-php artisan vendor:publish --tag=telebirr-config
+php artisan vendor:publish --tag=telebirr-ussd-config
 ```
 
 ### Environment variables

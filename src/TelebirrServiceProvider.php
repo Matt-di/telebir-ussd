@@ -16,7 +16,7 @@ class TelebirrServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/telebirr.php', 'telebirr');
+        $this->mergeConfigFrom(__DIR__ . '/../config/telebirr_ussd.php', 'telebirr_ussd');
 
         $this->app->singleton(SecurityCredentialProvider::class, ConfigSecurityCredentialProvider::class);
         $this->app->singleton(IdempotencyChecker::class, NullIdempotencyChecker::class);
@@ -39,10 +39,10 @@ class TelebirrServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->publishes([
-            __DIR__ . '/../config/telebirr.php' => config_path('telebirr.php'),
-        ], 'telebirr-config');
+            __DIR__ . '/../config/telebirr_ussd.php' => config_path('telebirr_ussd.php'),
+        ], 'telebirr-ussd-config');
 
-        if (config('telebirr.webhook.enabled', true)) {
+        if (config('telebirr_ussd.webhook.enabled', true)) {
             $this->loadRoutesFrom(__DIR__ . '/../routes/telebirr.php');
         }
     }
