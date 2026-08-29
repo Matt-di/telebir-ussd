@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+  <soapenv:Body>
+    <api:Result xmlns:api="http://cps.huawei.com/cpsinterface/api_resultmgr"
+               xmlns:res="http://cps.huawei.com/cpsinterface/result">
+      <res:Header>
+        <res:Version>1.0</res:Version>
+        <res:OriginatorConversationID>S_X2013012921001</res:OriginatorConversationID>
+        <res:ConversationID>AG_20130129_00006a0ed354a438dd05</res:ConversationID>
+      </res:Header>
+      <res:Body>
+        <res:ResultType>0</res:ResultType>
+        <res:ResultCode>0</res:ResultCode>
+        <res:ResultDesc>Process service request successfully.</res:ResultDesc>
+        <res:TransactionResult>
+          <res:TransactionID>5HL20005L6</res:TransactionID>
+        </res:TransactionResult>
+        <res:ReferenceData/>
+      </res:Body>
+    </api:Result>
+  </soapenv:Body>
+</soapenv:Envelope>
