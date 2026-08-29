@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.2.1 - 2026-08-29
+
+- Added injectable `SecurityCredentialProvider`.
+- Added configurable `SOAPAction`.
+- Improved SOAP namespace generation.
+- Added certificate/key type and private-key passphrase support.
+- Added safe structured logging.
+- Added simple callback `IdempotencyChecker` hook.
+- Added clearer transport and initial-response exceptions.
+- Added webhook enable configuration.
+
+## 0.2.0 - 2026-08-29
+
+- Improved SOAP XML handling.
+- Added configurable SOAP action and user agent.
+- Improved callback validation.
+- Added webhook enable configuration.
+
+## 0.1.0 - 2026-08-29
+
+- Initial Laravel package scaffold.
+- Added asynchronous Buy Goods / USSD Push request.
+- Added SOAP response/result parsing.
+- Added callback route and event.
+- Added configurable TLS/mTLS options.
+- Added tests and Telebirr XML fixtures.
