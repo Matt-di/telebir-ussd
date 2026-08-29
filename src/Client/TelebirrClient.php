@@ -23,7 +23,7 @@ class TelebirrClient
         $endpoint = config('telebirr_ussd.endpoint');
 
         if (!$endpoint) {
-            throw new TelebirrTransportException('TELEBIRR_ENDPOINT is not configured.');
+            throw new TelebirrTransportException('TELEBIRR_USSD_ENDPOINT is not configured.');
         }
 
         $xml = $this->builder->build($payment);
