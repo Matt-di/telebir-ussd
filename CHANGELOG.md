@@ -6,6 +6,7 @@
 - Dropped the hard-coded version from the default SOAP user agent.
 - Removed the `version` field from `composer.json`; the package version now comes from the git tag.
 - CI now runs the test suite.
+- Fixed the request builder test to run under Testbench with the current `telebirr_ussd` config key.
 - README: trimmed the env variable list to required values, fixed the callback URL example, removed duplicated sections.
 
 ## 0.3.1 - 2026-08-29

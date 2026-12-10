@@ -5,32 +5,15 @@ namespace Mattdi\Telebirr\Tests\Unit;
 use Mattdi\Telebirr\DTOs\BuyGoodsPayment;
 use Mattdi\Telebirr\Requests\BuyGoodsRequestBuilder;
 use Mattdi\Telebirr\Security\SecurityCredentialProvider;
-use PHPUnit\Framework\TestCase;
+use Orchestra\Testbench\TestCase;
 
 class BuyGoodsRequestBuilderTest extends TestCase
 {
-    public function test_request_contains_expected_fields_and_namespaces(): void
+    protected function setUp(): void
     {
-        $payment = new BuyGoodsPayment(
-            customerMsisdn: '251911516427',
-            merchantShortCode: '20088001',
-            amount: '10.00',
-            originatorConversationId: 'S_TEST_001',
-        );
+        parent::setUp();
 
-        $provider = new class implements SecurityCredentialProvider {
-            public function get(string $initiatorIdentifier): ?string
-            {
-                return 'TEST-CREDENTIAL';
-            }
-        };
-
-        $this->assertTrue(
-            class_exists(\Illuminate\Support\Facades\Facade::class),
-            'Laravel support is required for the package test suite.'
-        );
-
-        config()->set('telebirr', [
+        config()->set('telebirr_ussd', [
             'version' => '1.0',
             'command_id' => 'InitTrans_BuyGoodsForCustomer',
             'result_url' => 'https://example.test/telebirr/callback',
@@ -47,6 +30,23 @@ class BuyGoodsRequestBuilderTest extends TestCase
                 'short_code' => '200878001',
             ],
         ]);
+    }
+
+    public function test_request_contains_expected_fields_and_namespaces(): void
+    {
+        $payment = new BuyGoodsPayment(
+            customerMsisdn: '251911516427',
+            merchantShortCode: '20088001',
+            amount: '10.00',
+            originatorConversationId: 'S_TEST_001',
+        );
+
+        $provider = new class implements SecurityCredentialProvider {
+            public function get(string $initiatorIdentifier): ?string
+            {
+                return 'TEST-CREDENTIAL';
+            }
+        };
 
         $xml = (new BuyGoodsRequestBuilder($provider))->build($payment);
 
