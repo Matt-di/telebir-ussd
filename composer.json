@@ -1,6 +1,5 @@
 {
   "name": "mattdi/telebirr-ussd",
-  "version": "0.3.1",
   "description": "Laravel integration package for Telebirr SOAP payment APIs, including asynchronous USSD Push / Buy Goods.",
   "type": "library",
   "license": "MIT",

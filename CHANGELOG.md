@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 - 2026-12-10
+
+- **Behavior change:** the callback route is now disabled by default; set `TELEBIRR_USSD_WEBHOOK_ENABLED=true` to register it.
+- Dropped the hard-coded version from the default SOAP user agent.
+- Removed the `version` field from `composer.json`; the package version now comes from the git tag.
+- CI now runs the test suite.
+- README: trimmed the env variable list to required values, fixed the callback URL example, removed duplicated sections.
+
 ## 0.3.1 - 2026-08-29
 
 - Renamed config key from `telebirr` to `telebirr_ussd`; config file now `config/telebirr_ussd.php` and publish tag `telebirr-ussd-config`.

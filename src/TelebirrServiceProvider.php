@@ -42,7 +42,7 @@ class TelebirrServiceProvider extends ServiceProvider
             __DIR__ . '/../config/telebirr_ussd.php' => config_path('telebirr_ussd.php'),
         ], 'telebirr-ussd-config');
 
-        if (config('telebirr_ussd.webhook.enabled', true)) {
+        if (config('telebirr_ussd.webhook.enabled', false)) {
             $this->loadRoutesFrom(__DIR__ . '/../routes/telebirr.php');
         }
     }

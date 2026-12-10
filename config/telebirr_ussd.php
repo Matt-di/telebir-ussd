@@ -32,12 +32,12 @@ return [
         'private_key_type' => env('TELEBIRR_USSD_PRIVATE_KEY_TYPE', 'PEM'),
         'private_key_passphrase' => env('TELEBIRR_USSD_PRIVATE_KEY_PASSPHRASE'),
         'ca' => env('TELEBIRR_USSD_CA'),
-        'user_agent' => env('TELEBIRR_USSD_USER_AGENT', 'telebirr-ussd/0.3.1'),
+        'user_agent' => env('TELEBIRR_USSD_USER_AGENT', 'telebirr-ussd'),
     ],
 
     'webhook' => [
         'path' => env('TELEBIRR_USSD_WEBHOOK_PATH', 'telebirr/callback'),
         'middleware' => ['api'],
-        'enabled' => filter_var(env('TELEBIRR_USSD_WEBHOOK_ENABLED', true), FILTER_VALIDATE_BOOL),
+        'enabled' => filter_var(env('TELEBIRR_USSD_WEBHOOK_ENABLED', false), FILTER_VALIDATE_BOOL),
     ],
 ];

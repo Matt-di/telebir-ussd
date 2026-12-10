@@ -1,6 +1,6 @@
 # Telebirr USSD
 
-**v0.3.1** (Laravel 10/11/12/13 · PHP ^8.1) · A Laravel package for the asynchronous **USSD Push / Buy Goods for Customer** operation of the Telebirr SOAP payment API.
+**v0.4.0** (Laravel 10/11/12/13 · PHP ^8.1) · A Laravel package for the asynchronous **USSD Push / Buy Goods for Customer** operation of the Telebirr SOAP payment API.
 
 > ⚠️ **Important:** The Telebirr USSD Push flow is **asynchronous**. The immediate response only confirms that Telebirr *accepted* your request — it is **not** a payment confirmation. Only the `api:Result` callback with `ResultCode = 0` confirms a successful payment. Treat callback data as the source of truth.
 
@@ -38,44 +38,20 @@ php artisan vendor:publish --tag=telebirr-ussd-config
 
 ### Environment variables
 
-Add the following to your `.env`:
+Only the values Telebirr gives you are required:
 
 ```dotenv
-# SOAP endpoint supplied by Telebirr
-TELEBIRR_USSD_ENDPOINT=
+TELEBIRR_USSD_ENDPOINT=               # SOAP endpoint supplied by Telebirr
+TELEBIRR_USSD_RESULT_URL=https://your-domain.example/telebirr/callback
 
-# Publicly reachable URL Telebirr sends the async api:Result callback to
-TELEBIRR_USSD_RESULT_URL=https://your-domain.example/api/telebirr/callback
-
-# --- Header/Caller ---  authenticates your application as the API consumer
-TELEBIRR_USSD_THIRD_PARTY_ID=
-TELEBIRR_USSD_PASSWORD=            # Caller/Password  (provided by Telebirr)
-TELEBIRR_USSD_KEY_OWNER=1
-TELEBIRR_USSD_CALLER_TYPE=2
-
-# --- Identity/Initiator ---  authenticates the merchant initiating the payment
-TELEBIRR_USSD_INITIATOR_IDENTIFIER=        # Identifier
-TELEBIRR_USSD_INITIATOR_IDENTIFIER_TYPE=12
-TELEBIRR_USSD_SECURITY_CREDENTIAL=         # Initiator/SecurityCredential (provided by Telebirr)
-TELEBIRR_USSD_INITIATOR_SHORT_CODE=        # ShortCode
-
-# --- TLS / mTLS (production) ---
-TELEBIRR_USSD_VERIFY_TLS=true
-TELEBIRR_USSD_CERTIFICATE=
-TELEBIRR_USSD_CERTIFICATE_TYPE=PEM
-TELEBIRR_USSD_PRIVATE_KEY=
-TELEBIRR_USSD_PRIVATE_KEY_TYPE=PEM
-TELEBIRR_USSD_PRIVATE_KEY_PASSPHRASE=
-TELEBIRR_USSD_CA=
-
-# --- Optional tuning ---  (defaults shown)
-TELEBIRR_USSD_CONNECT_TIMEOUT=10
-TELEBIRR_USSD_TIMEOUT=30
-TELEBIRR_USSD_COMMAND_ID=InitTrans_BuyGoodsForCustomer
-TELEBIRR_USSD_SOAP_ACTION=InitTrans_BuyGoodsForCustomer
+TELEBIRR_USSD_THIRD_PARTY_ID=         # Caller/ThirdPartyID
+TELEBIRR_USSD_PASSWORD=               # Caller/Password
+TELEBIRR_USSD_INITIATOR_IDENTIFIER=   # Initiator/Identifier
+TELEBIRR_USSD_SECURITY_CREDENTIAL=    # Initiator/SecurityCredential
+TELEBIRR_USSD_INITIATOR_SHORT_CODE=   # Initiator/ShortCode
 ```
 
-Every variable maps directly to a field in the outlined Telebirr spec, so there are no redundant settings — each one corresponds to a different part of the request (`Caller`, `Initiator`) or the transport (SOAP timeout/mTLS).
+Everything else — timeouts, TLS/mTLS certificates, command IDs, caller/initiator types, callback path — has a sensible default. See `config/telebirr_ussd.php` when you need to tune it.
 
 ---
 
@@ -104,13 +80,14 @@ if ($response->accepted()) {
 
 ### Handle the callback
 
-By default the package registers:
+The package ships a `POST /telebirr/callback` route, **disabled by default**. Enable it and point Telebirr's `ResultURL` at the publicly reachable URL:
 
-```text
-POST /telebirr/callback
+```dotenv
+TELEBIRR_USSD_WEBHOOK_ENABLED=true
+TELEBIRR_USSD_RESULT_URL=https://your-domain.example/telebirr/callback
 ```
 
-Point Telebirr's `ResultURL` at the publicly reachable URL configured via `TELEBIRR_USSD_RESULT_URL`.
+Change the route with `TELEBIRR_USSD_WEBHOOK_PATH`, or leave the route off and handle the callback yourself.
 
 The callback parses:
 
@@ -179,16 +156,11 @@ app()->bind(IdempotencyChecker::class, YourIdempotencyChecker::class);
 
 ## Credentials
 
-The two credential strings shown in the spec's example request are **provided by Telebirr** when you onboard:
-
-- `Caller/Password` → `TELEBIRR_USSD_PASSWORD`
-- `Initiator/SecurityCredential` → `TELEBIRR_USSD_SECURITY_CREDENTIAL`
-
-Both are sent verbatim into the SOAP request, so you can paste them straight into your `.env`.
+`TELEBIRR_USSD_PASSWORD` (Caller/Password) and `TELEBIRR_USSD_SECURITY_CREDENTIAL` (Initiator/SecurityCredential) are provided by Telebirr on onboarding and sent verbatim in the SOAP request.
 
 ### Security credential provider
 
-The package reads the credential via a small `SecurityCredentialProvider` contract; the default implementation returns `TELEBIRR_USSD_SECURITY_CREDENTIAL`. It exists so that, if Telebirr later publishes a `getSecurityCredential()` algorithm, you can compute the value at runtime instead of storing it statically:
+The credential is read through the `SecurityCredentialProvider` contract (default: the env value). Bind your own if Telebirr publishes a `getSecurityCredential()` algorithm, so you can compute it at runtime instead of storing it statically:
 
 ```php
 use Mattdi\Telebirr\Security\SecurityCredentialProvider;
@@ -205,14 +177,13 @@ app()->bind(SecurityCredentialProvider::class, function () {
 Before going to production:
 
 1. Obtain the official Telebirr credential/security specification.
-2. Use the official production SOAP endpoint.
-3. Use the official production SOAP endpoint over HTTPS; enable mTLS client certificates only if Telebirr requires them.
-4. Restrict and authenticate the callback endpoint per Telebirr's requirements.
-5. Add idempotency using the Telebirr transaction/conversation identifiers.
-6. Never log PINs, security credentials, private keys, or raw authentication secrets.
-7. Verify the payment amount/order before fulfilling goods.
-8. Implement reconciliation/query handling if Telebirr provides it.
-9. Add monitoring and structured audit logs.
+2. Use the official production SOAP endpoint over HTTPS; enable mTLS client certificates only if Telebirr requires them.
+3. Restrict and authenticate the callback endpoint per Telebirr's requirements.
+4. Add idempotency using the Telebirr transaction/conversation identifiers.
+5. Never log PINs, security credentials, private keys, or raw authentication secrets.
+6. Verify the payment amount/order before fulfilling goods.
+7. Implement reconciliation/query handling if Telebirr provides it.
+8. Add monitoring and structured audit logs.
 
 ---
 
